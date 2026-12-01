@@ -2,7 +2,7 @@
 
 ## 1. Roles y archivos de cada quien
 
-Cada integrante es responsable de una parte del código y debe poder explicarla en la demo.
+Cada integrante es responsable de una parte del código.
 
 | Rol | Archivos | Debe saber explicar |
 |---|---|---|
@@ -117,20 +117,3 @@ Cada tarjeta lleva descripción, responsable y criterios de aceptación. Tarjeta
    eliminación). Desactivar "Optimizar" y mostrar que el resultado es el mismo.
 8. **Pruebas:** `cd backend && pytest -v`.
 9. **Repositorio y Kanban:** ramas, Pull Requests y tablero.
-
-## 5. Preguntas que probablemente hará el profesor
-
-- ¿Por qué su gramática es LL(1)? → Cada instrucción empieza con una palabra reservada
-  diferente, y con un token se sabe qué regla aplicar.
-- ¿Qué diferencia hay entre un error sintáctico y uno semántico? → `ENCENDER` está mal
-  formado (falta un token); `ENCENDER alarma1` está bien formado, pero no tiene sentido
-  para una alarma.
-- ¿Para qué sirve la tabla de símbolos? → Saber qué dispositivos existen, de qué tipo
-  son y qué operaciones aceptan.
-- ¿Por qué no se puede eliminar `ENCENDER led1` en `ENCENDER led1 / CONSULTAR led1 / APAGAR led1`?
-  → Porque `CONSULTAR` lee el valor intermedio; eliminarlo cambiaría lo que se muestra.
-- ¿Por qué no se optimizan los correos? → Tienen efectos externos: cada uno es un
-  correo real que alguien recibe.
-- ¿Cómo implementaron REPETIR? → Expandiendo el ciclo al compilar, porque n es constante.
-- ¿Qué hace la máquina virtual con un JUMP_IF_FALSE? → Si el temporal es falso, cambia el
-  contador de programa a la posición de la etiqueta.
