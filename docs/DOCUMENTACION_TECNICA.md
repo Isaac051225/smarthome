@@ -496,9 +496,74 @@ Documentación interactiva en http://localhost:8000/docs.
 La respuesta de `/api/ejecutar` incluye `tokens`, `ast`, `representacion_semantica`, `ir`,
 `ir_optimizado`, `optimizaciones`, `errores`, `ejecucion` y `dispositivos`.
 
-## 14. Instalación
+## 14. Instrucciones de instalación
 
-Ver [README.md](../README.md).
+### Requisitos
+
+- Windows 10/11, macOS o Linux con al menos 8 GB de RAM.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/). En Windows necesita WSL 2:
+  si Docker indica que no está instalado, ejecutar `wsl --install` en PowerShell como
+  administrador y reiniciar la computadora.
+- Git, para clonar el repositorio.
+
+### Instalación con Docker (recomendada)
+
+```bash
+git clone https://github.com/Isaac051225/smarthome.git
+cd smarthome
+docker compose up --build
+```
+
+La primera vez tarda varios minutos. Cuando el backend muestre
+`Uvicorn running on http://0.0.0.0:8000`, el sistema está listo:
+
+| Servicio | Dirección |
+|---|---|
+| Aplicación | http://localhost:3000 |
+| API y documentación interactiva | http://localhost:8000/docs |
+| Bandeja de correo de pruebas (Mailpit) | http://localhost:8025 |
+
+Docker Compose levanta cuatro contenedores: `postgres` (base de datos), `mailpit`
+(servidor SMTP de pruebas), `backend` (FastAPI) y `frontend` (React servido con nginx).
+Las tablas y los dispositivos iniciales se crean solos al arrancar el backend.
+
+Para detener el sistema: `Ctrl + C` y después `docker compose down`.
+Para borrar también los datos guardados: `docker compose down -v`.
+
+### Ejecutar las pruebas automatizadas
+
+Con el sistema levantado, en otra terminal:
+
+```bash
+docker compose run --rm backend pytest -v
+```
+
+### Instalación sin Docker (desarrollo)
+
+Requiere Python 3.12+ y Node.js 20+. Sin PostgreSQL, el backend usa SQLite automáticamente.
+
+```bash
+# Backend
+cd backend
+python -m venv .venv
+.venv\Scripts\activate          # Windows (Mac/Linux: source .venv/bin/activate)
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+
+# Frontend (en otra terminal)
+cd frontend
+npm install
+npm run dev                      # http://localhost:5173
+```
+
+### Problemas comunes
+
+| Problema | Solución |
+|---|---|
+| "WSL is not installed" al abrir Docker | `wsl --install` en PowerShell como administrador y reiniciar |
+| `docker` no se reconoce como comando | Abrir Docker Desktop y reiniciar VS Code o la terminal |
+| Puerto 3000, 8000, 5432 u 8025 ocupado | Cerrar el programa que lo usa o cambiar el puerto en `docker-compose.yml` |
+| La página muestra "No se pudo conectar con el backend" | Esperar a que el backend termine de arrancar y recargar |
 
 ## 15. Pruebas
 
@@ -510,3 +575,6 @@ Ver [README.md](../README.md).
 | `test_ir_y_optimizador.py` | Generación de IR, cada optimización y preservación de resultados |
 | `test_vm.py` | Ejecución de cada instrucción, saltos, validaciones y fallos de correo |
 | `test_funcionales.py` | Las 13 pruebas funcionales obligatorias del proyecto, sobre la API completa |
+
+La salida de las pruebas y los escenarios funcionales están en
+[EVIDENCIA_PRUEBAS.md](EVIDENCIA_PRUEBAS.md).
